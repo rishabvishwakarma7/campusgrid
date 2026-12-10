@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-mint-primary: #9BECCE;
+  --color-mint-hover: #80DDB9;
+  --color-mint-ring: #A0F5D0;
+  --color-warm-surface: #F8F7F2;
+  --color-warm-canvas: #F2F1EC;
+  --color-warm-border: #E2E0D8;
+  --color-ink-primary: #242522;
+  --color-ink-secondary: #777872;
+  --color-status-success: #A5E5CF;
+  --color-status-warning: #F3D98B;
+  --color-status-error: #E99A96;
+}
+
+:root {
+  --neu-primary: #9BECCE;
+  --neu-primary-hover: #80DDB9;
+  --neu-surface: #F8F7F2;
+  --neu-bg: #F2F1EC;
+  --neu-recessed: #EAE8E1;
+  --neu-border: #E2E0D8;
+  --neu-text-primary: #242522;
+  --neu-text-secondary: #777872;
+  --neu-focus-ring: #A0F5D0;
+  --neu-success: #A5E5CF;
+  --neu-warning: #F3D98B;
+  --neu-error: #E99A96;
+
+  --neu-shadow-raised:
+    6px 6px 14px rgba(154, 151, 141, 0.22),
+    -6px -6px 14px rgba(255, 255, 255, 0.9);
+  --neu-shadow-subtle:
+    4px 4px 10px rgba(154, 151, 141, 0.18),
+    -4px -4px 10px rgba(255, 255, 255, 0.86);
+  --neu-shadow-pressed:
+    inset 3px 3px 7px rgba(154, 151, 141, 0.25),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+  --neu-shadow-mint:
+    5px 5px 12px rgba(130, 168, 153, 0.34),
+    -4px -4px 10px rgba(255, 255, 255, 0.85);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--neu-bg);
+    color: var(--neu-text-primary);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--neu-text-primary);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--neu-focus-ring);
+  }
+}
+
+@layer utilities {
+  .neu-canvas,
+  .campus-atmosphere {
+    background-color: #F2F1EC;
+    color: #242522;
+  }
+
+  .neu-card,
+  .glass-panel {
+    background-color: #F8F7F2;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 20px;
+    box-shadow: var(--neu-shadow-raised);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .neu-container {
+    background-color: #F8F7F2;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 24px;
+    box-shadow: var(--neu-shadow-raised);
+  }
+
+  .neu-surface-sm,
+  .glass-panel-subtle {
+    background-color: #F8F7F2;
+    border: 1px solid rgba(226, 224, 216, 0.65);
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-subtle);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 200ms ease;
+  }
+
+  .neu-inset {
+    background-color: #ECEAE3;
+    border: 1px solid rgba(226, 224, 216, 0.85);
+    box-shadow: var(--neu-shadow-pressed);
+  }
+
+  .neu-header,
+  .glass-header {
+    background-color: #F8F7F2;
+    border-bottom: 1px solid #E2E0D8;
+    box-shadow: 0 4px 14px rgba(154, 151, 141, 0.12);
+  }
+
+  /* Light elevated highlight card replacing legacy dark panels */
+  .glass-dark,
+  .neu-highlight-card {
+    background-color: #F8F7F2;
+    color: #242522;
+    border: 1px solid #D5EFE4;
+    border-radius: 20px;
+    box-shadow:
+      6px 6px 14px rgba(145, 168, 156, 0.24),
+      -6px -6px 14px rgba(255, 255, 255, 0.92);
+  }
+
+  .neu-btn-primary {
+    background-color: #9BECCE;
+    color: #242522;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-mint);
+    transition: background-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 150ms ease;
+  }
+
+  .neu-btn-primary:hover:not(:disabled) {
+    background-color: #80DDB9;
+    box-shadow:
+      0 0 0 4px rgba(160, 245, 208, 0.55),
+      6px 6px 14px rgba(130, 168, 153, 0.38),
+      -4px -4px 10px rgba(255, 255, 255, 0.9);
+  }
+
+  .neu-btn-primary:active:not(:disabled) {
+    box-shadow:
+      inset 3px 3px 6px rgba(62, 126, 102, 0.28),
+      inset -2px -2px 5px rgba(255, 255, 255, 0.65);
+    transform: translateY(1px);
+  }
+
+  .neu-btn-primary:disabled {
+    background-color: #DDDCD6;
+    color: #8D8E88;
+    border-color: #D4D2CB;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .neu-btn-secondary {
+    background-color: #F8F7F2;
+    color: #242522;
+    border: 1px solid #E2E0D8;
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-subtle);
+    transition: background-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 150ms ease;
+  }
+
+  .neu-btn-secondary:hover:not(:disabled) {
+    background-color: #FFFFFF;
+    box-shadow:
+      0 0 0 3px rgba(160, 245, 208, 0.4),
+      5px 5px 12px rgba(154, 151, 141, 0.22),
+      -4px -4px 10px rgba(255, 255, 255, 0.92);
+  }
+
+  .neu-btn-secondary:active:not(:disabled) {
+    background-color: #ECEAE3;
+    box-shadow: var(--neu-shadow-pressed);
+    transform: translateY(1px);
+  }
+
+  .neu-btn-secondary:disabled {
+    background-color: #E9E7E0;
+    color: #9A9B94;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .neu-input {
+    background-color: #ECEAE3;
+    color: #242522;
+    border: 1px solid #E2E0D8;
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-pressed);
+    transition: box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+  }
+
+  .neu-input::placeholder {
+    color: #777872;
+  }
+
+  .neu-input:focus {
+    background-color: #F8F7F2;
+    border-color: #80DDB9;
+    box-shadow:
+      0 0 0 3px #A0F5D0,
+      inset 2px 2px 5px rgba(154, 151, 141, 0.16);
+    outline: none;
+  }
+
+  .neu-chip {
+    background-color: #F8F7F2;
+    color: #242522;
+    border: 1px solid #E2E0D8;
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-subtle);
+    transition: all 200ms ease;
+  }
+
+  .neu-chip-selected {
+    background-color: #9BECCE;
+    color: #242522;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-mint);
+  }
+
+  .neu-chip-disabled {
+    background-color: #DDDCD6;
+    color: #8D8E88;
+    border: 1px solid #D4D2CB;
+    border-radius: 14px;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .neu-alert-success {
+    background-color: #A5E5CF;
+    color: #242522;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-subtle);
+  }
+
+  .neu-alert-warning {
+    background-color: #F3D98B;
+    color: #242522;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-subtle);
+  }
+
+  .neu-alert-error {
+    background-color: #E99A96;
+    color: #242522;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-subtle);
+  }
+
+  .neu-alert-info {
+    background-color: #E4F4EE;
+    color: #242522;
+    border: 1px solid #BFEAD9;
+    border-radius: 14px;
+    box-shadow: var(--neu-shadow-subtle);
+  }
+
+  .neu-table-head {
+    background-color: #ECEAE3;
+    color: #242522;
+    border-bottom: 1px solid #E2E0D8;
+  }
+}
+
+/* Custom slim scrollbars for high-density timetable grids */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(119, 120, 114, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(119, 120, 114, 0.58);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body,
+  .campus-atmosphere,
+  .neu-canvas {
+    background: #FFFFFF !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
